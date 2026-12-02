@@ -18,9 +18,10 @@ maintained.
   renamed from `greenlava82/SCBeatWiz` to `greenlava82/Beth` (GitHub
   redirects the old URL).
 - Never "BPM Metronome" or `bpm_metronome` in anything user-facing.
-- The app IDs are deliberately still `com.example.bpm_metronome` (Android) and
-  `com.example.bpmMetronome` (iOS/macOS); changing them makes a new app that
-  loses existing installs' saved setlists. Don't change them without asking.
+- The iOS app ID is `com.greenlava82.beth` (App Store / TestFlight; permanent).
+  The others are deliberately still `com.example.bpm_metronome` (Android) and
+  `com.example.bpmMetronome` (macOS); changing them makes a new app that
+  loses existing installs' saved setlists. Don't change any without asking.
 
 ## Layout
 
