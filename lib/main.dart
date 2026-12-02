@@ -5,6 +5,8 @@ import 'dart:math' as math;
 import 'package:file_selector/file_selector.dart';
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/foundation.dart';
+// Moving to package:material_ui is a separate change.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -1489,7 +1491,6 @@ class _MetronomeScreenState extends State<MetronomeScreen>
   }
 
   void _reorderPlaylists(int oldIndex, int newIndex) {
-    if (newIndex > oldIndex) newIndex -= 1;
     _changePlaylists(() {
       _playlists.insert(newIndex, _playlists.removeAt(oldIndex));
     });
@@ -1884,7 +1885,7 @@ class _MetronomeScreenState extends State<MetronomeScreen>
               // Long-press and drag to reorder.
               child: ReorderableListView.builder(
                 itemCount: _playlists.length,
-                onReorder: _reorderPlaylists,
+                onReorderItem: _reorderPlaylists,
                 itemBuilder: (context, index) {
                   final playlist = _playlists[index];
                   final total = playlistDuration(playlist);
@@ -3064,11 +3065,8 @@ class _PlaylistEditScreenState extends State<PlaylistEditScreen> {
           ? const Center(child: Text('No songs in this playlist. Tap + to add.'))
           : ReorderableListView.builder(
               itemCount: widget.playlist.items.length,
-              onReorder: (oldIndex, newIndex) {
+              onReorderItem: (oldIndex, newIndex) {
                 setState(() {
-                  if (oldIndex < newIndex) {
-                    newIndex -= 1;
-                  }
                   final item = widget.playlist.items.removeAt(oldIndex);
                   widget.playlist.items.insert(newIndex, item);
                   widget.onChanged();
