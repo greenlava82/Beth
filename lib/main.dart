@@ -1113,7 +1113,7 @@ class _MetronomeScreenState extends State<MetronomeScreen>
   }
 
   Future<void> _setupMidi() async {
-    _midiSub = _midiCommand.onMidiDataReceived?.listen((MidiPacket packet) {
+    _midiSub = _midiCommand.onMidiPacketReceived?.listen((MidiPacket packet) {
       if (packet.data.isNotEmpty) {
         final status = packet.data[0];
         // 0x90 to 0x9F are Note On messages, 0xB0 to 0xBF are Control Change

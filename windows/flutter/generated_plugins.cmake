@@ -5,11 +5,11 @@
 list(APPEND FLUTTER_PLUGIN_LIST
   bluetooth_low_energy_windows
   file_selector_windows
+  flutter_midi_command_windows
   permission_handler_windows
   record_windows
-  share_plus
-  universal_ble
   url_launcher_windows
+  share_plus
 )
 
 list(APPEND FLUTTER_FFI_PLUGIN_LIST

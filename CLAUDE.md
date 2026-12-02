@@ -41,8 +41,9 @@ maintained.
   Android goes through the `beth/files` method channel in
   `MainActivity.kt` (`ACTION_CREATE_DOCUMENT`, i.e. "Save to…" Downloads /
   Drive); elsewhere through `share_plus` ("Save to Files" on iOS). Restore
-  uses `file_selector`. Don't switch to `file_picker` or `share_plus` 13:
-  they need `win32` 6, which conflicts with `flutter_midi_command`.
+  uses `file_selector`. Keep `flutter_midi_command` at 1.4 or later and
+  `share_plus` at 13 or later: both need `win32` 6, and older ones conflict
+  (older MIDI versions also don't build on Gradle 9).
 - `lib/tempo_detector.dart` — `TempoDetector`, pure Dart, no Flutter imports.
   Spectral-flux onset detection (2048 FFT, 10 ms hop, log bands) → harmonic-comb
   autocorrelation over the last 8 s → octave choice via a preferred range +
