@@ -18,10 +18,11 @@ maintained.
   renamed from `greenlava82/SCBeatWiz` to `greenlava82/Beth` (GitHub
   redirects the old URL).
 - Never "BPM Metronome" or `bpm_metronome` in anything user-facing.
-- The iOS app ID is `com.greenlava82.beth` (App Store / TestFlight; permanent).
-  The others are deliberately still `com.example.bpm_metronome` (Android) and
-  `com.example.bpmMetronome` (macOS); changing them makes a new app that
-  loses existing installs' saved setlists. Don't change any without asking.
+- The iOS and Android app ID is `com.greenlava82.beth` (TestFlight and Google
+  Play; permanent). The Android `namespace` and Kotlin package are still
+  `com.example.bpm_metronome` (internal only), and macOS is deliberately still
+  `com.example.bpmMetronome`; changing an app ID makes a new app that loses
+  existing installs' saved setlists. Don't change any without asking.
 
 ## Layout
 
@@ -182,7 +183,7 @@ Build and sideload without `flutter run`:
 ```bash
 tool/flutter_versioned.sh build apk --debug   # sets build number + commit
 adb -s <device-id> install -r build/app/outputs/flutter-apk/app-debug.apk
-adb -s <device-id> shell am start -n com.example.bpm_metronome/.MainActivity
+adb -s <device-id> shell am start -n com.greenlava82.beth/com.example.bpm_metronome.MainActivity
 adb -s <device-id> exec-out screencap -p > shot.png
 ```
 
@@ -202,7 +203,7 @@ Notes:
   are killed by macOS (no Bluetooth permission), and macOS permission
   prompts and the Pixel's *Nearby devices* prompt are for the user to answer.
 - After `am start`, wait until `adb shell dumpsys window | grep mCurrentFocus`
-  shows `bpm_metronome` before tapping or screenshotting; early screenshots are
+  shows `com.greenlava82.beth` before tapping or screenshotting; early screenshots are
   black. If the phone is locked, ask the user to unlock it — never enter a PIN.
 - Adding a plugin regenerates `macos/Flutter/GeneratedPluginRegistrant.swift`;
   commit it with the dependency change.
