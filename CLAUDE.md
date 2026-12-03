@@ -187,6 +187,10 @@ adb -s <device-id> exec-out screencap -p > shot.png
 ```
 
 Notes:
+- iOS uploads need Xcode 27 or later: from April 2027 Apple requires the
+  iOS 27 SDK and a deployment target of 15.0 or later. Commit before each
+  upload so the build number (the commit count) is new, and export with
+  `manageAppVersionAndBuildNumber` false, or Xcode may renumber the build.
 - The app needs the microphone. On the emulator, enable *Virtual microphone
   uses host audio input* (Extended Controls → Microphone). MIDI only really
   works on hardware.
