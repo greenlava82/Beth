@@ -1,3 +1,5 @@
+// Moving to package:material_ui is a separate change.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

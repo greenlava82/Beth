@@ -7,12 +7,11 @@ import Foundation
 
 import bluetooth_low_energy_darwin
 import file_selector_macos
-import flutter_midi_command
+import flutter_midi_command_darwin
 import package_info_plus
 import record_macos
 import share_plus
 import shared_preferences_foundation
-import universal_ble
 import wakelock_plus
 
 func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
@@ -23,6 +22,5 @@ func RegisterGeneratedPlugins(registry: FlutterPluginRegistry) {
   RecordMacOsPlugin.register(with: registry.registrar(forPlugin: "RecordMacOsPlugin"))
   SharePlusMacosPlugin.register(with: registry.registrar(forPlugin: "SharePlusMacosPlugin"))
   SharedPreferencesPlugin.register(with: registry.registrar(forPlugin: "SharedPreferencesPlugin"))
-  UniversalBlePlugin.register(with: registry.registrar(forPlugin: "UniversalBlePlugin"))
   WakelockPlusMacosPlugin.register(with: registry.registrar(forPlugin: "WakelockPlusMacosPlugin"))
 }
