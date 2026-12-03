@@ -23,9 +23,9 @@ microphone and shows the tempo you're actually playing.
 Audio is processed on your phone and never saved or sent anywhere. No
 accounts, no ads, no analytics.
 
-**Graphics:** `icon-512.png`, `feature-graphic.jpg`, and the portrait
-screenshots in `docs/screenshots/` (640x1280). Leave out `landscape.png`: its
-long side is more than twice its short side, which Play rejects.
+**Graphics:** `icon-512.png`, `feature-graphic.jpg`, and the eight phone
+screenshots in `screenshots/` (1080x1920), in number order. All are drawn by
+`flutter test tool/render_play_graphics_test.dart`.
 
 **Privacy policy:** https://greenlava82.github.io/Beth/privacy.html
 
