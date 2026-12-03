@@ -1,7 +1,9 @@
-// Draws the Google Play listing graphics into store/play/ from
-// assets/branding and the Pixel captures in docs/screenshots.
-// Run on a Mac (uses sips to write JPEGs, since Play wants no alpha):
-// flutter test tool/render_play_graphics_test.dart
+// Draws the store listing graphics: Google Play's into store/play/ from
+// assets/branding and the Pixel captures in docs/screenshots, and the App
+// Store's into store/apple/screenshots/ from the iPhone 18 Pro Max simulator
+// captures in store/apple/captures (taken with tool/store_demo.dart).
+// Run on a Mac (uses sips to write JPEGs, since the stores want no alpha):
+// flutter test tool/render_store_graphics_test.dart
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -22,6 +24,15 @@ const _screenshots = [
   ('free-running', 'Or just follow\nthe tempo'),
   ('band-sync', 'Keep the band\ntogether'),
   ('menu', 'All your playlists\nin one place'),
+];
+
+// Capture in store/apple/captures, and its caption.
+const _appleScreenshots = [
+  ('live-tempo', 'See the tempo\nyou\'re really playing'),
+  ('drift-warning', 'Know when you\nrush or drag'),
+  ('setlist', 'Every song\nat its own tempo'),
+  ('build-a-show', 'Build a show\nas you play'),
+  ('free-running', 'Or just follow\nthe tempo'),
 ];
 
 Future<void> _loadFonts() async {
@@ -107,8 +118,41 @@ Future<void> _render(
   expect(result.exitCode, 0, reason: '${result.stderr}');
 }
 
+/// A capture in a rounded frame under its caption.
+Future<void> _screenshot(
+  String capture,
+  String caption,
+  String out, {
+  required int width,
+  required int height,
+  required double captionTop,
+  required double fontSize,
+  required ui.Rect target,
+}) async {
+  final shot = await _load(capture);
+  await _render(out, width, height, (canvas) {
+    _text(
+      canvas,
+      caption,
+      ui.Offset(40, captionTop),
+      width - 80,
+      fontSize,
+      align: ui.TextAlign.center,
+    );
+    final frame = ui.RRect.fromRectAndRadius(
+      target,
+      ui.Radius.circular(width / 27),
+    );
+    canvas.drawRRect(frame.inflate(6), ui.Paint()..color = _lavender);
+    canvas.save();
+    canvas.clipRRect(frame);
+    _image(canvas, shot, target);
+    canvas.restore();
+  });
+}
+
 void main() {
-  testWidgets('render Play graphics', (tester) async {
+  testWidgets('render store graphics', (tester) async {
     await tester.runAsync(() async {
       await _loadFonts();
       final icon = await _load('assets/branding/icon.png');
@@ -132,28 +176,28 @@ void main() {
       });
 
       for (final (i, (name, caption)) in _screenshots.indexed) {
-        final shot = await _load('docs/screenshots/$name.png');
-        final out = 'store/play/screenshots/${i + 1}-$name.jpg';
-        await _render(out, 1080, 1920, (canvas) {
-          _text(
-            canvas,
-            caption,
-            const ui.Offset(40, 80),
-            1000,
-            76,
-            align: ui.TextAlign.center,
-          );
-          const target = ui.Rect.fromLTWH(172, 360, 736, 1472);
-          final frame = ui.RRect.fromRectAndRadius(
-            target,
-            const ui.Radius.circular(40),
-          );
-          canvas.drawRRect(frame.inflate(6), ui.Paint()..color = _lavender);
-          canvas.save();
-          canvas.clipRRect(frame);
-          _image(canvas, shot, target);
-          canvas.restore();
-        });
+        await _screenshot(
+          'docs/screenshots/$name.png',
+          caption,
+          'store/play/screenshots/${i + 1}-$name.jpg',
+          width: 1080,
+          height: 1920,
+          captionTop: 80,
+          fontSize: 76,
+          target: const ui.Rect.fromLTWH(172, 360, 736, 1472),
+        );
+      }
+      for (final (i, (name, caption)) in _appleScreenshots.indexed) {
+        await _screenshot(
+          'store/apple/captures/$name.png',
+          caption,
+          'store/apple/screenshots/${i + 1}-$name.jpg',
+          width: 1320,
+          height: 2868,
+          captionTop: 130,
+          fontSize: 100,
+          target: const ui.Rect.fromLTWH(130, 450, 1060, 2303),
+        );
       }
     });
   });
