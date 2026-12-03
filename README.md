@@ -327,8 +327,10 @@ script). The version also goes into backups, and band sync followers see
 the leader's version (in amber if it differs from their own). The CYD
 firmware is stamped the same way when built (`firmware/cyd-follower/version.py`).
 
-Release builds are currently signed with the debug key — fine for sideloading,
-not for the Play Store.
+Release builds use the Google Play upload key if `android/key.properties`
+exists (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`; never commit
+it), otherwise the debug key, which is fine for sideloading but not for Play.
+For Play, build `tool/flutter_versioned.sh build appbundle --release`.
 
 ### Test and analyze
 
