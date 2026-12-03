@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beth privacy policy</title>
+<meta name="description" content="How the Beth metronome app handles the microphone, Bluetooth and your setlists.">
+<link rel="icon" href="assets/icon.png">
+<style>
+  :root {
+    --bg: #121018;
+    --bg-2: #1e1846;
+    --surface: #1d1b23;
+    --surface-2: #26232e;
+    --text: #e6e1ea;
+    --muted: #b0a9bd;
+    --lavender: #cfbcff;
+    --amber: #ffd180;
+    --green: #69f0ae;
+    --red: #ff6b6b;
+    --line: #35323f;
+  }
+  @media (prefers-color-scheme: light) {
+    :root:not([data-theme="dark"]) {
+      --bg: #fbf8ff;
+      --bg-2: #e9e0ff;
+      --surface: #ffffff;
+      --surface-2: #f1ecfa;
+      --text: #1c1b22;
+      --muted: #5e5870;
+      --lavender: #5a3fc0;
+      --amber: #8a5a00;
+      --green: #0c7a45;
+      --red: #b3261e;
+      --line: #ddd5ee;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--lavender); }
+  .wrap { width: min(1080px, 100% - 32px); margin-inline: auto; }
+  main { max-width: 720px; padding: 40px 0 64px; }
+</style>
+</head>
+<body>
+<main class="wrap">
+<p><a href="./">Beth</a></p>
+<h1>Beth privacy policy</h1>
+<p>Last updated: 3 December 2026. Beth is developed by Dan Tang.</p>
+<p>Beth has no accounts, ads or analytics, and the developer doesn't receive any data from the app.</p>
+
+<h2>Microphone</h2>
+<p>Beth uses the microphone to work out the tempo of the music. Audio is processed on your device as it arrives. It is never saved or sent anywhere. Listening pauses when the app is in the background.</p>
+
+<h2>Setlists and settings</h2>
+<p>Your setlists and settings are stored on your device. If device backup is turned on, Android or iOS may include them in your own Google or Apple backup. They leave the app in other ways only when you share a setlist, save a backup file or use band sync. Uninstalling Beth removes them from the device, but not from backups or files you saved elsewhere.</p>
+
+<h2>Bluetooth and band sync</h2>
+<p>When you lead band sync, Beth broadcasts the current song position and tempo over Bluetooth, and lets nearby devices read the playlist name, song names and app version. The broadcast isn't encrypted, so any nearby device could receive it. It stops when you stop leading. Beth can also use connected MIDI devices to change songs.</p>
+
+<h2>Location</h2>
+<p>Beth doesn't use your location. Android 11 and earlier require the location permission before an app can scan for Bluetooth devices, so Beth may ask for it there.</p>
+
+<h2>Children</h2>
+<p>Beth isn't directed at children and doesn't collect data from anyone.</p>
+
+<h2>Changes and contact</h2>
+<p>Changes to this policy will be posted on this page. For questions, <a href="https://github.com/greenlava82/Beth/issues">open an issue on GitHub</a>. Issues are public, so don't include private information.</p>
+</main>
+</body>
+</html>
