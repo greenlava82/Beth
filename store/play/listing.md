@@ -7,21 +7,45 @@ Package name: `com.greenlava82.beth`. Free, category Music & Audio.
 **Short description** (80 characters max):
 A visual setlist metronome that listens and shows your band's live tempo.
 
-**Full description:**
+**Full description** (4,000 characters max):
 
-Beth counts your band in at each song's tempo, then listens through the
-microphone and shows the tempo you're actually playing.
+```
+Beth is a visual metronome for live bands. It counts you in at each song's tempo, then listens through the microphone and shows the tempo you're actually playing.
 
-- Setlists with a tempo for every song, and optional durations
-- Live tempo readout and graph, with a warning when you rush or drag
-- Free-running mode: no target, just the tempo it hears
-- Build a show by capturing or tapping tempos
-- Move to the next song from a MIDI pedal or controller
-- Band sync: share the song and tempo with nearby phones over Bluetooth
-- Share, import, back up and restore setlists
+KNOW WHEN YOU DRIFT
+• See the band's live tempo in large numbers, with a graph of how it has moved
+• Colours and a rushing or dragging badge show when you leave the song's tempo
+• The count-in pauses by itself once the band has locked in
 
-Audio is processed on your phone and never saved or sent anywhere. No
-accounts, no ads, no analytics.
+BUILT AROUND YOUR SETLIST
+• Give every song its own tempo, and a duration if you like
+• See the current song and what's up next
+• Move on with one tap, or from a MIDI pedal or controller
+• Nudge the tempo, or capture the one Beth hears and save it to the song
+
+BUILD A SHOW AS YOU PLAY
+• Create a new setlist by tapping tempos or capturing them from the music
+• Use free-running mode to follow the tempo without a target
+
+KEEP THE BAND TOGETHER
+• Band sync shares the current song and tempo with nearby phones running Beth, over Bluetooth
+• Each session has its own icon, so everyone can check they've joined the right leader
+
+YOUR SETLISTS STAY YOURS
+• Share setlists as plain text and import them again
+• Back up and restore all your playlists
+
+MADE FOR THE STAGE
+• Dark screen that stays on while you play
+• Works in portrait and landscape
+
+PRIVATE BY DESIGN
+Audio is processed on your phone and is never saved or sent anywhere. No accounts, no ads, no analytics.
+
+Beth needs microphone access to detect tempo. Band sync needs Bluetooth. Tempo detection works best with a clear, steady beat, and results vary with the room and the music.
+
+Beth is free and open source.
+```
 
 **Graphics:** `icon-512.png`, `feature-graphic.jpg`, and the eight phone
 screenshots in `screenshots/` (1080x1920), in number order. All are drawn by
