@@ -44,6 +44,12 @@ void main() {
     expect(a.items.length, 4);
   });
 
+  test('song count label is singular only for one', () {
+    expect(songCountLabel(0), '0 songs');
+    expect(songCountLabel(1), '1 song');
+    expect(songCountLabel(5), '5 songs');
+  });
+
   group('song details', () {
     test('older saves with time signature and notes still load', () {
       final p = decodePlaylists('[{"name":"Old","items":[{"name":"A","bpm":100,'

@@ -1065,7 +1065,7 @@ class _MetronomeScreenState extends State<MetronomeScreen>
                 title: Text(playlist.name,
                     style: Theme.of(context).textTheme.titleLarge),
                 subtitle: Text([
-                  '${playlist.items.length} songs',
+                  songCountLabel(playlist.items.length),
                   if (total.known > 0)
                     '${formatDuration(total.seconds)}'
                         '${total.known < playlist.items.length ? ' (${total.known} timed)' : ''}',
@@ -1510,7 +1510,7 @@ class _MetronomeScreenState extends State<MetronomeScreen>
       context: context,
       builder: (context) => AlertDialog(
         title: Text('Delete "${playlist.name}"?'),
-        content: Text('Its ${playlist.items.length} songs will be removed.'),
+        content: Text('Its ${songCountLabel(playlist.items.length)} will be removed.'),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -1609,7 +1609,7 @@ class _MetronomeScreenState extends State<MetronomeScreen>
                   Text(
                     songs == 0
                         ? (controller.text.trim().isEmpty ? '' : 'No songs found')
-                        : 'Found $songs song${songs == 1 ? '' : 's'}'
+                        : 'Found ${songCountLabel(songs)}'
                             '${preview.playlists.length > 1 ? ' in ${preview.playlists.length} playlists' : ''}'
                             '${skipped > 0 ? ' · $skipped line${skipped == 1 ? '' : 's'} skipped' : ''}',
                     style: TextStyle(
@@ -1653,7 +1653,7 @@ class _MetronomeScreenState extends State<MetronomeScreen>
     _savePlaylists();
     final skipped = result.skippedLines.length;
     _showSnack('Imported "${_playlists[first].name}" '
-        '(${result.songCount} songs'
+        '(${songCountLabel(result.songCount)}'
         '${skipped > 0 ? ', $skipped line${skipped == 1 ? '' : 's'} skipped' : ''})');
   }
 
@@ -1737,7 +1737,7 @@ class _MetronomeScreenState extends State<MetronomeScreen>
         title: Text(result.isBackup ? 'Restore backup?' : 'Import playlists?'),
         content: Text(
           '${file!.name}\n'
-          '$n playlist${n == 1 ? '' : 's'}, $songs song${songs == 1 ? '' : 's'}\n\n'
+          '$n playlist${n == 1 ? '' : 's'}, ${songCountLabel(songs)}\n\n'
           'Add ${n == 1 ? 'it' : 'them'} to your playlists, or replace all '
           'of your playlists?',
         ),
@@ -1893,7 +1893,7 @@ class _MetronomeScreenState extends State<MetronomeScreen>
                     key: ObjectKey(playlist),
                     title: Text(playlist.name),
                     subtitle: Text([
-                      '${playlist.items.length} songs',
+                      songCountLabel(playlist.items.length),
                       if (total.known > 0) formatDuration(total.seconds),
                     ].join(' · ')),
                     selected: _currentPlaylistIndex == index,
@@ -2858,7 +2858,7 @@ class _MetronomeScreenState extends State<MetronomeScreen>
         Text(
           duplicate
               ? 'Already used'
-              : '${playlist.items.length} song${playlist.items.length == 1 ? '' : 's'}',
+              : songCountLabel(playlist.items.length),
           style: TextStyle(
               color: duplicate ? Colors.amber : Colors.grey[500], fontSize: 12),
         ),
