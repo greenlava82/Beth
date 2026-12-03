@@ -2,8 +2,9 @@
 
 Flutter app for live musicians: a setlist-driven visual metronome that listens
 through the mic and detects the band's tempo in real time. Primary target is
-Android (tested on a Pixel); the other Flutter platforms are scaffolded but not
-maintained.
+Android (tested on a Pixel), with iOS on TestFlight. macOS is a band sync test
+device; the other Flutter platforms are scaffolded but not maintained. Google
+Play listing text and graphics are in `store/play/`.
 
 ## Naming
 
@@ -265,7 +266,10 @@ Notes:
   (e.g. "Add Capture button to save the heard tempo to the song").
   Body: what changed and why, wrapped prose; mention user-visible behavior and
   any thresholds/defaults chosen.
-- Never commit `.vscode/` or `devtools_options.yaml` (local editor files).
+- Never commit `.vscode/` or `devtools_options.yaml` (local editor files,
+  ignored by git).
+- Merge PRs with a merge commit, never a squash: build numbers are the commit
+  count. Tag each store upload's commit `ios-<build>` or `android-<build>`.
 - Work on a feature branch; `main` is updated via GitHub PRs.
 - Push only when asked. Rewriting pushed history (rebase to split commits)
   needs explicit approval, and then `git push --force-with-lease`.

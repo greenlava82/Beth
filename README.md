@@ -259,16 +259,17 @@ and the band's session icon.
 
 ### Requirements
 
-- [Flutter](https://docs.flutter.dev/get-started/install) stable (developed on
-  3.38; Dart ≥ 3.10)
+- [Flutter](https://docs.flutter.dev/get-started/install) stable, 3.44 or
+  later (developed on 3.50)
 - Android SDK + platform tools (`adb`), most easily via
   [Android Studio](https://developer.android.com/studio)
 - An Android emulator or an Android phone with USB debugging enabled
 - Optional: VS Code or Android Studio with the Flutter plugin
 
-Android is the primary, tested platform. The iOS and macOS projects include
-microphone permissions but haven't been tested; web, Windows and Linux are
-untested scaffolding.
+Android is the primary platform, tested on a Pixel. The iOS app builds for
+TestFlight (Xcode 27 or later) but has had little testing on real iPhones. macOS
+is used as a second band sync device; web, Windows and Linux are untested
+scaffolding.
 
 ### Get the code
 
