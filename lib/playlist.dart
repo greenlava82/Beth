@@ -33,6 +33,9 @@ class SetlistItem {
 String formatDuration(int seconds) =>
     '${seconds ~/ 60}:${(seconds % 60).toString().padLeft(2, '0')}';
 
+/// "1 song", "5 songs".
+String songCountLabel(int count) => '$count song${count == 1 ? '' : 's'}';
+
 /// Parses "3:05" or "3" (minutes) into seconds. Returns null for blank or
 /// invalid input.
 int? parseDuration(String text) {
