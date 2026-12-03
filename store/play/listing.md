@@ -49,7 +49,7 @@ Beth is free and open source.
 
 **Graphics:** `icon-512.png`, `feature-graphic.jpg`, and the eight phone
 screenshots in `screenshots/` (1080x1920), in number order. All are drawn by
-`flutter test tool/render_play_graphics_test.dart`.
+`flutter test tool/render_store_graphics_test.dart`.
 
 **Privacy policy:** https://greenlava82.github.io/Beth/privacy.html
 
