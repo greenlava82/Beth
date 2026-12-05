@@ -11,6 +11,9 @@ snaps, solo piano, strummed guitar or a lone bass line.
 
 **Website: <https://greenlava82.github.io/Beth/>**
 
+**iPhone beta: [join on TestFlight](https://testflight.apple.com/join/wqhhYu9q)**
+— install the TestFlight app first, then open the link on your iPhone.
+
 <p align="center">
   <img src="docs/screenshots/live-tempo.png" alt="Beth on tempo: 117.8 BPM in green over a history graph, the metronome at 118 and the current song" width="240">
   <img src="docs/screenshots/drift-warning.png" alt="Beth warning that the band is rushing: 121.1 BPM in amber, +3.1" width="240">
@@ -266,8 +269,9 @@ and the band's session icon.
 - An Android emulator or an Android phone with USB debugging enabled
 - Optional: VS Code or Android Studio with the Flutter plugin
 
-Android is the primary platform, tested on a Pixel. The iOS app builds for
-TestFlight (Xcode 27 or later) but has had little testing on real iPhones. macOS
+Android is the primary platform, tested on a Pixel. The iOS app is in a
+[public TestFlight beta](https://testflight.apple.com/join/wqhhYu9q) (builds
+need Xcode 27 or later) but has had little testing on real iPhones. macOS
 is used as a second band sync device; web, Windows and Linux are untested
 scaffolding.
 
