@@ -1,9 +1,10 @@
 # Beth
 
 Flutter app for live musicians: a setlist-driven visual metronome that listens
-through the mic and detects the band's tempo in real time. Primary target is
-Android (tested on a Pixel), with iOS on TestFlight. macOS is a band sync test
-device; the other Flutter platforms are scaffolded but not maintained. The
+through the mic and detects the band's tempo in real time. Primary targets are
+Android (tested on a Pixel; closed testing on Google Play) and iOS (public
+TestFlight beta), equally. macOS is a band sync test device; the other
+Flutter platforms are scaffolded but not maintained. The
 iOS app is iPhone only. Store listing text and graphics are in `store/play/` and
 `store/apple/`; `tool/store_demo.dart` runs the app with invented songs and
 synthesized drums for store screenshots.
