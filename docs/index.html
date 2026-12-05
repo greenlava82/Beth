@@ -23,6 +23,7 @@
     --green: #69f0ae;
     --red: #ff6b6b;
     --line: #35323f;
+    --on-primary: #1e1846;
   }
   @media (prefers-color-scheme: light) {
     :root:not([data-theme="dark"]) {
@@ -37,6 +38,7 @@
       --green: #0c7a45;
       --red: #b3261e;
       --line: #ddd5ee;
+      --on-primary: #cfbcff;
     }
   }
   * { box-sizing: border-box; }
@@ -79,7 +81,7 @@
     display: inline-block; padding: 12px 22px; border-radius: 999px;
     font-weight: 600; text-decoration: none; border: 1px solid var(--lavender);
   }
-  .btn.primary { background: var(--lavender); color: #1e1846; }
+  .btn.primary { background: var(--lavender); color: var(--on-primary); }
   .btn.ghost { color: var(--lavender); }
   .hero .shots { display: flex; justify-content: center; gap: 0; }
   .phone {
