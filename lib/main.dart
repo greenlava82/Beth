@@ -3016,14 +3016,6 @@ class _MetronomeScreenState extends State<MetronomeScreen>
               ),
             ],
           ),
-          // The hint costs height that landscape doesn't have.
-          if (!landscape) ...[
-            const SizedBox(height: 6),
-            Text(
-              'MIDI trigger active (Any CC/Note)',
-              style: TextStyle(color: Colors.grey[500], fontSize: 12),
-            ),
-          ],
         ],
       ),
     );
