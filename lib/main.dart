@@ -354,6 +354,28 @@ class _MetronomeScreenState extends State<MetronomeScreen>
         const SnackBar(content: Text('Couldn\'t open the store')));
   }
 
+  /// Android back on the main screen: ask before leaving the app.
+  Future<void> _confirmExit() async {
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Leave Beth?'),
+        content: const Text('Listening and the metronome will stop.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context, false),
+            child: const Text('Stay'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Leave'),
+          ),
+        ],
+      ),
+    );
+    if (leave == true) await SystemNavigator.pop();
+  }
+
   Future<void> _savePlaylists() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('playlists', encodePlaylists(_playlists));
@@ -2524,7 +2546,12 @@ class _MetronomeScreenState extends State<MetronomeScreen>
         ? playlist.items[_currentSetlistIndex]
         : SetlistItem('Empty Playlist', 120);
 
-    return Scaffold(
+    return PopScope(
+      canPop: defaultTargetPlatform != TargetPlatform.android,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmExit();
+      },
+      child: Scaffold(
       appBar: AppBar(
         // The Beth mark opens the playlists drawer. A vertical "more" mark
         // is part of the button so it reads as a menu, in the same space.
@@ -2599,7 +2626,7 @@ class _MetronomeScreenState extends State<MetronomeScreen>
                     ],
                   ),
       ),
-    );
+    ));
   }
 
   /// Top (portrait) / left (landscape): preferred-range slider and the tempo
