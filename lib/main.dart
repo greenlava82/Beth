@@ -16,6 +16,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
 import 'app_version.dart';
@@ -278,6 +279,24 @@ class _MetronomeScreenState extends State<MetronomeScreen>
         Text('Setlist metronome that listens to the band.'),
       ],
     );
+  }
+
+  static final Uri _feedbackUrl =
+      Uri.parse('https://github.com/greenlava82/Beth/issues');
+
+  Future<void> _openFeedback() async {
+    final messenger = ScaffoldMessenger.of(context);
+    bool opened = false;
+    try {
+      opened = await launchUrl(_feedbackUrl,
+          mode: LaunchMode.externalApplication);
+    } catch (e) {
+      debugPrint('Feedback link failed: $e');
+    }
+    if (!opened) {
+      messenger.showSnackBar(SnackBar(
+          content: Text('Couldn\'t open $_feedbackUrl')));
+    }
   }
 
   Future<void> _savePlaylists() async {
@@ -583,6 +602,14 @@ class _MetronomeScreenState extends State<MetronomeScreen>
                     },
                   ),
                   const Divider(height: 8),
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.feedback_outlined),
+                    title: const Text('Send feedback'),
+                    subtitle: const Text('Report a bug or suggest an idea on GitHub'),
+                    onTap: _openFeedback,
+                  ),
                   ListTile(
                     dense: true,
                     contentPadding: EdgeInsets.zero,
