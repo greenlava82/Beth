@@ -299,6 +299,61 @@ class _MetronomeScreenState extends State<MetronomeScreen>
     }
   }
 
+  static final Uri _websiteUrl =
+      Uri.parse('https://greenlava82.github.io/Beth/');
+  static const String _androidAppId = 'com.greenlava82.beth';
+  // Fill in once Beth has an App Store listing (it is TestFlight only for
+  // now); until then "Rate this app" is hidden on iOS.
+  static const String? _appStoreId = null;
+
+  Future<void> _shareApp() async {
+    final box = context.findRenderObject() as RenderBox?;
+    await SharePlus.instance.share(ShareParams(
+      subject: 'Beth, a live tempo app for bands',
+      text: 'I use Beth on stage: it listens to the band and shows the '
+          'tempo live against my setlist. Get it here: $_websiteUrl',
+      sharePositionOrigin:
+          box == null ? null : box.localToGlobal(Offset.zero) & box.size,
+    ));
+  }
+
+  /// Store review page for this platform, or null where there is none.
+  static (Uri, Uri?)? get _rateUrls {
+    if (defaultTargetPlatform == TargetPlatform.android) {
+      return (
+        Uri.parse('market://details?id=$_androidAppId'),
+        Uri.parse(
+            'https://play.google.com/store/apps/details?id=$_androidAppId'),
+      );
+    }
+    if (defaultTargetPlatform == TargetPlatform.iOS && _appStoreId != null) {
+      return (
+        Uri.parse(
+            'itms-apps://apps.apple.com/app/id$_appStoreId?action=write-review'),
+        Uri.parse(
+            'https://apps.apple.com/app/id$_appStoreId?action=write-review'),
+      );
+    }
+    return null;
+  }
+
+  Future<void> _rateApp() async {
+    final urls = _rateUrls;
+    if (urls == null) return;
+    final messenger = ScaffoldMessenger.of(context);
+    for (final url in [urls.$1, ?urls.$2]) {
+      try {
+        if (await launchUrl(url, mode: LaunchMode.externalApplication)) {
+          return;
+        }
+      } catch (e) {
+        debugPrint('Rate link failed ($url): $e');
+      }
+    }
+    messenger.showSnackBar(
+        const SnackBar(content: Text('Couldn\'t open the store')));
+  }
+
   Future<void> _savePlaylists() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.setString('playlists', encodePlaylists(_playlists));
@@ -610,6 +665,32 @@ class _MetronomeScreenState extends State<MetronomeScreen>
                     subtitle: const Text('Report a bug or suggest an idea on GitHub'),
                     onTap: _openFeedback,
                   ),
+                  ListTile(
+                    dense: true,
+                    contentPadding: EdgeInsets.zero,
+                    leading: const Icon(Icons.share_outlined),
+                    title: const Text('Share this app'),
+                    subtitle: const Text('Tell other musicians about Beth'),
+                    onTap: () {
+                      Navigator.pop(context);
+                      _shareApp();
+                    },
+                  ),
+                  if (_rateUrls != null)
+                    ListTile(
+                      dense: true,
+                      contentPadding: EdgeInsets.zero,
+                      leading: const Icon(Icons.star_outline),
+                      title: const Text('Rate this app'),
+                      subtitle: Text(
+                          defaultTargetPlatform == TargetPlatform.iOS
+                              ? 'Leave a review on the App Store'
+                              : 'Leave a review on Google Play'),
+                      onTap: () {
+                        Navigator.pop(context);
+                        _rateApp();
+                      },
+                    ),
                   ListTile(
                     dense: true,
                     contentPadding: EdgeInsets.zero,
